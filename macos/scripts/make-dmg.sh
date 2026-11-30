@@ -73,8 +73,9 @@ cat > "$app/Contents/Info.plist" <<EOF
 EOF
 swift "$here/scripts/make-icon.swift" "$app/Contents/Resources/AppIcon.icns"
 # Ad-hoc signature (no certificate) with the hardened runtime, as DCP-o-matic
-# signs with its Developer ID. A secure timestamp needs a real identity.
-codesign --force --options runtime --sign - "$app"
+# signs with its Developer ID. A secure timestamp needs a real identity. The
+# entitlements let the app load its ad-hoc signed library (see the file).
+codesign --force --options runtime --entitlements "$here/scripts/CPRemote.entitlements" --sign - "$app"
 codesign --verify --strict "$app"
 
 # The release notes of every version, as a PDF next to the app. The build stops
