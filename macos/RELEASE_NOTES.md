@@ -1,5 +1,9 @@
 # Release notes
 
+## 3.0.1 (2026-11-30)
+- Fixed: the app quit at launch on a Mac without the build tree. The bundled cpx50comms library was rejected by the hardened runtime, because the app and the library are both ad-hoc signed; the app now carries the disable-library-validation entitlement.
+- Everything in 3.0.0 is included.
+
 ## 3.0.0 (2026-11-27)
 - The app bundle now carries the cpx50comms library, so it starts outside the build tree.
 - The Macro menu is gone: it only ever said "No macros on this processor", because the macro list is not read. The CP850's macro keys and the CP950's macro name are unchanged.
